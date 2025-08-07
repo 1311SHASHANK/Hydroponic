@@ -1,0 +1,273 @@
+/* --- NEU-BRUTALIST / CLAYMORPHISM REDESIGN --- */
+
+/* 1. Import a new, clean font: Manrope */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&display=swap');
+
+/* 2. Define a vibrant, high-contrast color palette */
+:root {
+    --background: #f4f4f5; /* Off-white */
+    --surface: #ffffff;    /* Card background */
+    --primary: #8b5cf6;    /* Vibrant Purple */
+    --primary-light: #a78bfa;
+    --secondary: #14b8a6;  /* Teal */
+    --font-color: #1f2937; /* Dark Gray */
+    --border-color: #1f2937;
+    --shadow-color: #1f2937;
+    --critical-color: #ef4444;
+    --warning-color: #f59e0b;
+}
+
+/* 3. General Body Styles */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--background);
+    color: var(--font-color);
+    font-family: 'Manrope', sans-serif; /* Use new font */
+}
+
+/* --- LAYOUT & MAIN COMPONENTS --- */
+.grid-container {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    grid-template-rows: 70px 1fr;
+    grid-template-areas:
+        "sidebar header"
+        "sidebar main";
+    height: 100vh;
+    transition: grid-template-columns 0.3s ease-in-out;
+}
+
+.grid-container.sidebar-hidden {
+    grid-template-columns: 0 1fr;
+}
+
+.header {
+    grid-area: header;
+    background-color: var(--surface);
+    border-bottom: 3px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    padding: 0 30px;
+    z-index: 10;
+}
+.header__icon { font-size: 24px; cursor: pointer; }
+.header__title { margin-left: 20px; font-weight: 800; }
+
+/* 4. Redesigned Sidebar with a clean, bordered look */
+.sidebar {
+    grid-area: sidebar;
+    background-color: var(--surface);
+    color: var(--font-color);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: all 0.3s ease-in-out;
+    border-right: 3px solid var(--border-color);
+}
+.sidebar__logo {
+    padding: 20px 30px;
+    font-size: 26px;
+    font-weight: 800;
+    text-align: center;
+    color: var(--primary);
+}
+.sidebar__list {
+    padding: 0;
+    margin-top: 20px;
+    list-style-type: none;
+}
+.sidebar__list-item {
+    padding: 15px 30px;
+    cursor: pointer;
+    transition: all 0.1s ease-in-out;
+    font-weight: 800;
+}
+.sidebar__list-item.active {
+    background-color: var(--primary);
+    color: white;
+}
+.sidebar__list-item:hover:not(.active) {
+    background-color: var(--primary-light);
+    color: white;
+}
+.sidebar__list-item a {
+    text-decoration: none;
+    color: inherit; /* Inherits color from parent li */
+    display: flex;
+    align-items: center;
+}
+.sidebar__list-item a i {
+    margin-right: 15px;
+    font-size: 20px;
+    width: 20px;
+    text-align: center;
+}
+
+/* Main Content Area */
+.main {
+    grid-area: main;
+    overflow-y: auto;
+    padding: 30px;
+}
+.page.active { animation: popIn 0.3s ease-out; }
+@keyframes popIn {
+    from { opacity: 0; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1); }
+}
+.hidden { display: none; }
+
+/* 5. The Core Design: Neu-Brutalist Cards */
+.main-cards, .charts-grid, .controls-grid, .settings-grid, .journal-container {
+    display: grid;
+    gap: 30px;
+}
+.main-cards { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.charts-grid, .journal-container { grid-template-columns: 1fr; }
+.controls-grid, .settings-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+
+.card, .chart-container, .control-card, .camera-container, .journal-form, .journal-log, .setting-card {
+    background: var(--surface);
+    border: 3px solid var(--border-color);
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 6px 6px 0px 0px var(--shadow-color);
+    transition: all 0.15s ease-out;
+}
+.card:hover, .control-card:hover, .setting-card:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 9px 9px 0px 0px var(--shadow-color);
+}
+.card-inner h3 { margin: 0; font-weight: 800; }
+.card h1 { font-size: 2.8rem; margin: 10px 0; font-weight: 800; }
+.card p { color: #555; margin: 0; font-weight: 700; }
+.card i { font-size: 2.5rem; }
+.icon-ph { color: #f59e0b; }
+.icon-ec { color: #3b82f6; }
+.icon-temp { color: var(--critical-color); }
+.icon-air { color: #84cc16; }
+
+/* 6. Redesigned Alerts */
+.alerts-section {
+    margin-top: 40px;
+    background: var(--surface);
+    border: 3px solid var(--border-color);
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 6px 6px 0px 0px var(--shadow-color);
+}
+.alerts-section h2 i { margin-right: 10px; }
+.alert-item {
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 10px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 3px solid var(--border-color);
+}
+.alert-item.normal { background-color: var(--secondary); color: white; }
+.alert-item.warning { background-color: var(--warning-color); color: white; }
+.alert-item.critical { background-color: var(--critical-color); color: white; }
+
+/* 7. Redesigned Buttons and Controls */
+.control-button {
+    background-color: var(--primary);
+    color: white;
+    border: 3px solid var(--border-color);
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 800;
+    box-shadow: 4px 4px 0px 0px var(--shadow-color);
+    transition: all 0.15s ease-out;
+}
+.control-button:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px 0px var(--shadow-color);
+}
+.control-button:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px 0px var(--shadow-color);
+}
+.setting-input input, .journal-form textarea {
+    background-color: var(--background);
+    border: 3px solid var(--border-color);
+    border-radius: 8px;
+    padding: 10px;
+    font-weight: 700;
+    transition: all 0.2s;
+}
+.setting-input input:focus, .journal-form textarea:focus {
+    background-color: white;
+    border-color: var(--primary);
+    outline: none;
+}
+
+/* 8. Redesigned Toggle Switch */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 66px;
+    height: 38px;
+}
+.switch input { display: none; }
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #e5e7eb;
+    border: 3px solid var(--border-color);
+    border-radius: 34px;
+    transition: .2s;
+}
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 24px;
+    width: 24px;
+    left: 4px;
+    bottom: 4px;
+    background-color: var(--font-color);
+    border-radius: 50%;
+    transition: .2s;
+}
+input:checked + .slider {
+    background-color: var(--secondary);
+}
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+/* --- RESPONSIVE DESIGN --- */
+@media screen and (max-width: 992px) {
+    .grid-container {
+        grid-template-columns: 1fr;
+        grid-template-rows: 60px 60px 1fr;
+        grid-template-areas: "header" "sidebar" "main";
+    }
+    .grid-container.sidebar-hidden { grid-template-rows: 60px 0 1fr; }
+    .sidebar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        border-right: none;
+        border-bottom: 3px solid var(--border-color);
+    }
+    .sidebar__logo { display: none; }
+    .sidebar__list { display: flex; margin-top: 0; }
+    .sidebar__list-item { padding: 18px 20px; }
+    .sidebar__list-item.active { background-color: var(--primary); }
+    .sidebar__list-item a span { display: none; }
+    .sidebar__list-item a i { margin-right: 0; font-size: 22px; }
+}
+
+@media screen and (max-width: 576px) {
+    .main-cards, .controls-grid, .settings-grid { grid-template-columns: 1fr; }
+    .header__title { font-size: 0.9rem; }
+}

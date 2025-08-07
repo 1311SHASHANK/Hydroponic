@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hydroponics Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- Chart.js for Graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="grid-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header__icon" id="menu-button">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <div class="header__title">
+                <h1>My Hydroponics System</h1>
+            </div>
+        </header>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar__logo">
+                🌱 HydroPi
+            </div>
+            <ul class="sidebar__list">
+                <li class="sidebar__list-item active" data-page="dashboard">
+                    <a href="#"><i class="fa-solid fa-tachograph-digital"></i> <span>Dashboard</span></a>
+                </li>
+                <li class="sidebar__list-item" data-page="charts">
+                    <a href="#"><i class="fa-solid fa-chart-line"></i> <span>Charts</span></a>
+                </li>
+                <li class="sidebar__list-item" data-page="controls">
+                    <a href="#"><i class="fa-solid fa-toggle-on"></i> <span>Controls</span></a>
+                </li>
+                <li class="sidebar__list-item" data-page="camera">
+                    <a href="#"><i class="fa-solid fa-camera"></i> <span>Camera Feed</span></a>
+                </li>
+                 <li class="sidebar__list-item" data-page="journal">
+                    <a href="#"><i class="fa-solid fa-book"></i> <span>Journal</span></a>
+                </li>
+                <li class="sidebar__list-item" data-page="settings">
+                    <a href="#"><i class="fa-solid fa-gear"></i> <span>Settings</span></a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main">
+            <!-- ======================= DASHBOARD PAGE ======================= -->
+            <div id="dashboard" class="page active">
+                <div class="main-cards">
+                    <div class="card">
+                        <div class="card-inner">
+                            <h3>pH Level</h3>
+                            <i class="fa-solid fa-flask-vial icon-ph"></i>
+                        </div>
+                        <h1 id="ph-value">6.2</h1>
+                        <p id="ph-status">Status: Optimal</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-inner">
+                            <h3>EC (PPM)</h3>
+                            <i class="fa-solid fa-bolt icon-ec"></i>
+                        </div>
+                        <h1 id="ec-value">850</h1>
+                        <p id="ec-status">Status: Optimal</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-inner">
+                            <h3>Water Temp</h3>
+                            <i class="fa-solid fa-temperature-half icon-temp"></i>
+                        </div>
+                        <h1 id="water-temp-value">21 °C</h1>
+                        <p id="water-temp-status">Status: Optimal</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-inner">
+                            <h3>Air Temp</h3>
+                            <i class="fa-solid fa-sun icon-air"></i>
+                        </div>
+                        <h1 id="air-temp-value">24 °C</h1>
+                        <p id="air-temp-status">Status: Optimal</p>
+                    </div>
+                </div>
+                <div class="alerts-section">
+                    <h2><i class="fa-solid fa-triangle-exclamation"></i> System Alerts</h2>
+                    <div id="alert-list" class="alert-list">
+                        <div class="alert-item normal">
+                            <strong>Notification:</strong> System is running optimally. <span>(Just now)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ======================= CHARTS PAGE ======================= -->
+            <div id="charts" class="page hidden">
+                <h2>Historical Data</h2>
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <h3>pH Level (Last 12 Hours)</h3>
+                        <canvas id="phChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>EC (PPM) (Last 12 Hours)</h3>
+                        <canvas id="ecChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Temperature (°C) (Last 12 Hours)</h3>
+                        <canvas id="tempChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ======================= CONTROLS PAGE ======================= -->
+            <div id="controls" class="page hidden">
+                <h2>Remote Control Panel</h2>
+                <div class="controls-grid">
+                    <div class="control-card">
+                        <h3><i class="fa-solid fa-lightbulb"></i> Grow Lights</h3>
+                        <p>Manually turn the main grow lights on or off.</p>
+                        <label class="switch">
+                            <input type="checkbox" id="light-toggle">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="control-card">
+                        <h3><i class="fa-solid fa-water"></i> Water Pump</h3>
+                        <p>Run a manual pump cycle for 5 minutes.</p>
+                        <button id="pump-button" class="control-button">Activate Pump</button>
+                    </div>
+                    <div class="control-card">
+                        <h3><i class="fa-solid fa-fan"></i> Ventilation Fans</h3>
+                        <p>Manually turn the ventilation fans on or off.</p>
+                        <label class="switch">
+                            <input type="checkbox" id="fan-toggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ======================= CAMERA PAGE ======================= -->
+            <div id="camera" class="page hidden">
+                <h2>Live Camera Feed</h2>
+                <div class="camera-container">
+                    <img src="https://placehold.co/800x600/000000/FFFFFF?text=Camera+Feed+Offline" alt="Live camera feed placeholder" id="camera-feed">
+                    <p>This is where the live video stream from your Raspberry Pi will appear.</p>
+                </div>
+            </div>
+            
+            <!-- ======================= JOURNAL PAGE ======================= -->
+            <div id="journal" class="page hidden">
+                <h2>Growth Journal</h2>
+                <div class="journal-container">
+                    <div class="journal-form">
+                        <h3>Add New Entry</h3>
+                        <textarea id="journal-text" placeholder="How are the plants looking today? Any new growth or issues?"></textarea>
+                        <button id="add-journal-entry" class="control-button">Add Entry</button>
+                    </div>
+                    <div class="journal-log" id="journal-log">
+                        <!-- Journal entries will be added here by JavaScript -->
+                        <div class="journal-entry">
+                            <p class="entry-date">July 30, 2025</p>
+                            <p class="entry-text">System setup complete. The first batch of lettuce seeds has been planted. The system is running in automated mode.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ======================= SETTINGS PAGE ======================= -->
+            <div id="settings" class="page hidden">
+                <h2>System Configuration</h2>
+                <div class="settings-grid">
+                    <div class="setting-card">
+                        <h3><i class="fa-solid fa-clock"></i> Light Schedule</h3>
+                        <div class="setting-input">
+                            <label for="light-on">Lights On Time:</label>
+                            <input type="time" id="light-on" value="07:00">
+                        </div>
+                        <div class="setting-input">
+                            <label for="light-off">Lights Off Time:</label>
+                            <input type="time" id="light-off" value="21:00">
+                        </div>
+                        <button class="control-button">Save Schedule</button>
+                    </div>
+                    <div class="setting-card">
+                        <h3><i class="fa-solid fa-droplet"></i> Pump Cycle</h3>
+                        <div class="setting-input">
+                            <label for="pump-duration">Run pump for (minutes):</label>
+                            <input type="number" id="pump-duration" value="15">
+                        </div>
+                        <div class="setting-input">
+                            <label for="pump-interval">Every (minutes):</label>
+                            <input type="number" id="pump-interval" value="60">
+                        </div>
+                        <button class="control-button">Save Cycle</button>
+                    </div>
+                    <div class="setting-card">
+                        <h3><i class="fa-solid fa-bell"></i> Alert Thresholds</h3>
+                        <div class="setting-input">
+                            <label for="ph-low">Low pH Alert:</label>
+                            <input type="number" step="0.1" id="ph-low" value="5.5">
+                        </div>
+                        <div class="setting-input">
+                            <label for="ph-high">High pH Alert:</label>
+                            <input type="number" step="0.1" id="ph-high" value="6.5">
+                        </div>
+                        <button class="control-button">Save Thresholds</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
